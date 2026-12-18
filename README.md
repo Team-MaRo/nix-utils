@@ -25,7 +25,7 @@ Add as a flake input, share `nixpkgs` to keep the lock file clean:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nix-utils.url = "github:d3strukt0r/nix-utils";
     nix-utils.inputs.nixpkgs.follows = "nixpkgs";
   };

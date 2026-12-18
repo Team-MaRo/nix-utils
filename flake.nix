@@ -5,7 +5,7 @@
   # the latest commit on that branch into flake.lock. Consumers should set
   # `inputs.nix-utils.inputs.nixpkgs.follows = "nixpkgs"` so they don't
   # carry a duplicate nixpkgs entry in their own lock file.
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
   outputs = { self, nixpkgs }:
     let

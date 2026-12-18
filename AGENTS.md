@@ -37,7 +37,7 @@ There is no test suite, no linter, and no build step beyond `nix build`. CI (`.g
 
 ## Architecture notes worth knowing before editing
 
-- **`flake.nix` keeps `nixpkgs` pinned to a branch (`nixos-25.11`), not a SHA.** Consumers are expected to set `inputs.nix-utils.inputs.nixpkgs.follows = "nixpkgs"` to avoid carrying a duplicate `nixpkgs` lock entry. Don't switch to a SHA pin.
+- **`flake.nix` keeps `nixpkgs` pinned to a branch (`nixos-26.11`), not a SHA.** Consumers are expected to set `inputs.nix-utils.inputs.nixpkgs.follows = "nixpkgs"` to avoid carrying a duplicate `nixpkgs` lock entry. Don't switch to a SHA pin.
 - **`forAllSystems` only enumerates the three Linux systems above.** Adding macOS would mean adding it to that list — but `fixOciImageHistory` only makes sense on Linux (it processes Docker/OCI tarballs).
 - **`fixOciImageHistory` is intentionally a single inlined Python script** inside `writePython3`. The `flakeIgnore` list silences specific pep8 codes (E302/E305/E401/E501/E702) that come from the compact style; if you reformat the script, revisit that list.
 - **The synthetic HEALTHCHECK history entry is derived from `cfg.config.Healthcheck`** so the two never drift. If you add a new history entry there, mirror that pattern (read from canonical config, don't hand-craft strings the consumer has to keep in sync).
